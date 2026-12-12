@@ -54,6 +54,8 @@ test('MCP: initialize, list, call, batch and notifications', async () => {
   const init = await mcp({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18' } })
   assert.equal(init.result.serverInfo.version, '9.9.9')
   assert.match(init.result.instructions, /Excluded topics/)
+  assert.match(init.result.instructions, /edit existing goals and tasks directly/)
+  assert.doesNotMatch(init.result.instructions, /Only the user can accept/)
   const list = await mcp({ jsonrpc: '2.0', id: 2, method: 'tools/list' })
   const names = list.result.tools.map((t) => t.name)
   assert.ok(names.includes('upsert_goal') && names.includes('close_item') && names.includes('get_templates'))
