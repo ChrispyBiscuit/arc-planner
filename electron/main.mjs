@@ -3,6 +3,7 @@
 import { app, BrowserWindow, Tray, Menu, shell, dialog, nativeImage, Notification, session } from 'electron'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { existsSync, writeFileSync } from 'node:fs'
 import updater from 'electron-updater'
 import { desktop } from '../lib/desktop.mjs'
 import { getToken } from '../lib/auth.mjs'
@@ -48,6 +49,7 @@ async function boot() {
   }
   // The window signs in to the local API with the token as a cookie; nothing else on the machine gets it this way.
   await session.defaultSession.cookies.set({ url: URL, name: 'arc_token', value: getToken(), httpOnly: true, sameSite: 'strict', expirationDate: Math.floor(Date.now() / 1000) + 31536000 })
+  if (app.isPackaged) defaultStartWithWindows()
   buildTray()
   if (!HIDDEN) show()
   if (app.isPackaged) startUpdates()
@@ -86,6 +88,17 @@ function show() {
     win.hide()
   })
   win.on('closed', () => (win = null))
+}
+
+// Arc starts with Windows, hidden in the tray, so the MCP endpoint is up before Claude needs it. Applied once per
+// install; after that the tray's "Start with Windows" checkbox decides, and turning it off sticks.
+function defaultStartWithWindows() {
+  const marker = join(app.getPath('userData'), 'login-default-applied')
+  if (existsSync(marker)) return
+  app.setLoginItemSettings({ openAtLogin: true, args: ['--hidden'] })
+  try {
+    writeFileSync(marker, new Date().toISOString())
+  } catch {}
 }
 
 function buildTray() {

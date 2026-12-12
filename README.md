@@ -14,8 +14,9 @@ Download `Arc-Planner-Setup-x.y.z.exe` from the [latest release](https://github.
 and run it. It is a standard Windows installer with Start menu and desktop shortcuts and an uninstaller. The
 installer is not code-signed, so Windows SmartScreen asks once: choose "More info", then "Run anyway".
 
-Arc keeps running in the system tray when its window is closed, so Claude can reach it. The tray menu has
-"Start with Windows", "Check for updates" and "Quit Arc".
+Arc keeps running in the system tray when its window is closed, so Claude can reach it. It starts with Windows by
+default, hidden in the tray (no window), so the MCP endpoint is up from boot. The tray menu has "Start with Windows"
+(untick it to stop that; the choice sticks), "Check for updates" and "Quit Arc".
 
 **Updates are automatic.** Arc checks GitHub releases at start and every six hours, downloads a newer version in
 the background and installs it the next time it quits.
