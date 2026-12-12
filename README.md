@@ -97,7 +97,7 @@ Every task, routine session, goal, overdue item and decision on screen is a bloc
 
 ## Inbox, triage and the board
 
-- **Inbox** holds what waits for your decision. *Proposed changes*: edits Claude suggests to existing items (structure,
+- **Inbox** holds what waits for your decision. *Proposed changes*: edits Claude suggests for review instead of making directly (structure,
   dates, parents, or dropping them), each shown as now against proposed, with Accept, Accept and edit, Reject, and bulk
   accept or reject. *New items*: goals and tasks Claude created that are not yet accepted; they show on the plan with a
   dashed edge and do not count toward scores. *Missed*: items past their end date.
@@ -170,14 +170,14 @@ writes its reasoning with `log_revision`.
 | `set_item_status` | Mark one target |
 | `plan_day` | Set a day's brief and one-off targets; hide routines for that day |
 | `upsert_task`, `delete_task` | One-off targets |
-| `list_goals`, `upsert_goal`, `delete_goal` | Goals at any horizon |
+| `list_goals`, `upsert_goal`, `delete_goal` | Goals at any horizon; pass `id` to `upsert_goal` to edit one directly |
 | `list_routines`, `upsert_routine`, `delete_routine` | Recurring targets |
 | `get_metrics`, `upsert_metric`, `log_metric`, `delete_metric` | Tracked numbers |
 | `upsert_phase`, `delete_phase` | Life chapters |
 | `update_profile`, `upsert_area` | Date of birth, life expectancy, areas |
 | `list_facts`, `add_fact`, `delete_fact` | The history: dated events, decisions and statements |
 | `get_item`, `check_criteria`, `update_criterion`, `close_item` | One item in full; evaluate, tick and close against its criteria |
-| `propose_changes`, `list_proposals`, `withdraw_proposals` | Suggest changes for the user to review; only the user accepts |
+| `propose_changes`, `list_proposals`, `withdraw_proposals` | Optional: suggest a batch of changes for the user to review first; only the user accepts |
 | `list_overdue`, `triage` | Missed and blocked items, and settling them |
 | `move_task`, `reorder_day` | Move a task to another day, reorder a day |
 | `set_slot`, `delete_reading` | Put an item at a time on a day and set its length; remove a metric reading |

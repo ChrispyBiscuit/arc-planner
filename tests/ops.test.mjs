@@ -57,6 +57,20 @@ test('structured goals: complete ones are active, incomplete ones from Claude be
   run('delete_goal', { id: monthId })
 })
 
+test('Claude edits an existing goal directly: applies at once, keeps other fields and status, logged as Claude', () => {
+  const before = load().goals.find((g) => g.id === yearId)
+  const edited = run('upsert_goal', { id: yearId, title: 'Professional engaged and plan agreed', why: 'Clear the path' }, 'claude')
+  assert.equal(edited.title, 'Professional engaged and plan agreed')
+  assert.equal(edited.why, 'Clear the path')
+  assert.equal(edited.status, 'active')
+  assert.equal(edited.parentId, before.parentId)
+  assert.deepEqual(edited.criteria, before.criteria)
+  const saved = load()
+  assert.equal(saved.goals.find((g) => g.id === yearId).title, 'Professional engaged and plan agreed')
+  assert.equal(saved.revisions.at(-1).actor, 'claude')
+  assert.ok(!(saved.proposals || []).some((p) => p.status === 'pending' && JSON.stringify(p).includes(yearId)))
+})
+
 let taskId
 test('tasks, criteria gating and closing', () => {
   const t = run('upsert_task', { type: 'action', title: 'Call the firm', goalId: yearId, why: 'x', noRequirements: true, proposal: { approach: 'Phone' }, criteria: [{ kind: 'date', text: 'Meeting booked', by: addDays(D, 7) }, { kind: 'check', text: 'Fee quoted', evidence: 'Email' }], date: D, end: addDays(D, 7), estimate: 30, priority: 'must' })
